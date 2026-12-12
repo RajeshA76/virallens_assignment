@@ -1,0 +1,15 @@
+# Local infrastructure. Postgres + pgvector is shared: Express owns public.documents (metadata),
+# the RAG service owns the rag schema (chunks + vectors, FK -> documents ON DELETE CASCADE).
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

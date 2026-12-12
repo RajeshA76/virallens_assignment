@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+samples/*.pdf
+samples/v2/
+models/

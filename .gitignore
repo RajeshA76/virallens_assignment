@@ -1,0 +1,59 @@
+# ---------- Secrets / env ----------
+# Real env files hold RAG_SERVICE_TOKEN / SERVICE_TOKEN; only the examples are committed.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---------- Node / TypeScript ----------
+node_modules/
+dist/
+build/
+out/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ---------- Next.js ----------
+.next/
+next-env.d.ts
+.vercel
+
+# ---------- Python (apps/rag) ----------
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Downloaded models (large; fetched by scripts/download_models.py)
+apps/rag/models/
+
+# Generated sample PDFs (recreate with scripts/make_samples.py)
+apps/rag/samples/*.pdf
+apps/rag/samples/v2/
+
+# ---------- User data (private documents, never commit) ----------
+apps/api/media/
+uploads/
+
+# ---------- Logs ----------
+logs/
+*.log
+
+# ---------- Editors / OS ----------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# ---------- Claude Code local settings ----------
+.claude/settings.local.json
